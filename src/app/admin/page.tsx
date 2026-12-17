@@ -339,7 +339,7 @@ export default function AdminDashboard() {
                       value={settings.phone}
                       onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
                       className="w-full h-11 bg-[#fcfbf9] border border-[#e7e5e4] focus:border-[#947854] outline-none rounded-xl pl-10 pr-4 text-[13px] font-medium transition-colors"
-                      placeholder="e.g. +44 7448 651300"
+                      placeholder="e.g. 12345678"
                     />
                     <FaPhoneAlt className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[12px]" />
                   </div>

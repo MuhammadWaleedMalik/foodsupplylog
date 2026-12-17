@@ -8,7 +8,7 @@ export default function GetInTouch() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactInfo, setContactInfo] = useState({
     email: "contact@foodsupplylog.invalid",
-    phone: "+44 7448 651300"
+    phone: "12345678"
   });
 
   useEffect(() => {

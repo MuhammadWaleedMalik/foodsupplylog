@@ -44,8 +44,8 @@ export interface DatabaseSchema {
 const defaultDb: DatabaseSchema = {
   users: [],
   settings: {
-    email: "info@foodsupplylog.co.uk",
-    phone: "+44 7448 651300",
+    email: "contact@foodsupplylog.invalid",
+    phone: "12345678",
   },
 };
 
@@ -67,7 +67,7 @@ function cleanData(data: DatabaseSchema): DatabaseSchema {
   const fields = cleaned.settings as unknown as Record<string, unknown>;
   if (fields) {
     for (const key of Object.keys(fields)) {
-      if (key.toLowerCase().endsWith('email')) fields[key] = "foodsupplylog@info.com";
+      if (key.toLowerCase().endsWith('email')) fields[key] = "contact@foodsupplylog.invalid";
       if (key.toLowerCase().includes('phone')) fields[key] = '12345678';
       if (key === 'companyName') fields[key] = "foodsupplylog.com";
     }

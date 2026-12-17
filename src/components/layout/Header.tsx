@@ -42,7 +42,7 @@ export default function Header() {
 
   const [contactInfo, setContactInfo] = useState({
     email: "contact@foodsupplylog.invalid",
-    phone: "+44 7448 651300"
+    phone: "12345678"
   });
 
   // Fetch website main contact info dynamically
