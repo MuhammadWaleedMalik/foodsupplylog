@@ -34,7 +34,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = db.getUserByEmail(email);
+    const user = (await db.getUserByEmail(email));
     if (!user) {
       return NextResponse.json({ error: "User not found." }, { status: 404 });
     }
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid action. Must be seize or restore." }, { status: 400 });
     }
 
-    db.saveUser(user);
+    (await db.saveUser(user));
 
     return NextResponse.json({
       message: `Subscription successfully ${action}d.`,

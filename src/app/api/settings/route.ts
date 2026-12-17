@@ -20,7 +20,7 @@ async function isAdmin() {
 
 export async function GET() {
   try {
-    const settings = db.getSettings();
+    const settings = (await db.getSettings());
     return NextResponse.json(settings);
   } catch (error) {
     return NextResponse.json({ error: "Failed to load settings." }, { status: 500 });
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Email and phone are required." }, { status: 400 });
     }
 
-    const updated = db.saveSettings({ email, phone });
+    const updated = (await db.saveSettings({ email, phone }));
     return NextResponse.json({ message: "Website settings updated successfully.", settings: updated });
   } catch (error) {
     return NextResponse.json({ error: "Failed to update settings." }, { status: 500 });

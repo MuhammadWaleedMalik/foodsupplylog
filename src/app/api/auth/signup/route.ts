@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     }
 
     // Check if user already exists
-    const existingUser = db.getUserByEmail(email);
+    const existingUser = (await db.getUserByEmail(email));
     if (existingUser) {
       return NextResponse.json(
         { error: "User with this email already exists." },
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     };
 
     // Save user to JSON DB
-    db.saveUser(newUser);
+    (await db.saveUser(newUser));
 
     return NextResponse.json(
       { message: "Registration successful. You can now log in.", userId: newUser.id },

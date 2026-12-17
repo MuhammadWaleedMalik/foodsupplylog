@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       };
     } else {
       // 2. Check JSON DB
-      const user = db.getUserByEmail(email);
+      const user = (await db.getUserByEmail(email));
       if (!user) {
         return NextResponse.json(
           { error: "Invalid email or password." },

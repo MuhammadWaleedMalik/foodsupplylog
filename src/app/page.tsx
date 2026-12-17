@@ -380,11 +380,11 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3 mb-4">
                   <FaPhone className="text-gold-500" />
-                  <a href="tel:+442034885949" className="hover:text-gold-500">+ 44 (0) 203 4885949</a>
+                  <a href="tel:12345678" className="hover:text-gold-500">+ 44 (0) 203 4885949</a>
                 </div>
                 <div className="flex items-center gap-3">
                   <FaEnvelope className="text-gold-500" />
-                  <a href="mailto:info@carnetrade.co.uk" className="hover:text-gold-500">info@carnetrade.co.uk</a>
+                  <a href="mailto:foodsupplylog@info.com" className="hover:text-gold-500">foodsupplylog@info.com</a>
                 </div>
               </div>
             </div>

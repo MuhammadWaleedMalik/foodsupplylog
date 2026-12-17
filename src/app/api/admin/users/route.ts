@@ -24,7 +24,7 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized access." }, { status: 403 });
     }
 
-    const users = db.getUsers().map((u) => {
+    const users = (await db.getUsers()).map((u) => {
       const { passwordHash, ...safeUser } = u;
       return safeUser;
     });
@@ -49,7 +49,7 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Email parameter is required." }, { status: 400 });
     }
 
-    const success = db.deleteUserByEmail(email);
+    const success = (await db.deleteUserByEmail(email));
     if (!success) {
       return NextResponse.json({ error: "User not found." }, { status: 404 });
     }

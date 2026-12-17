@@ -34,7 +34,7 @@ export async function GET() {
     }
 
     // Load fresh data from DB
-    const user = db.getUserByEmail(decoded.email);
+    const user = (await db.getUserByEmail(decoded.email));
     if (!user) {
       return NextResponse.json({ user: null });
     }

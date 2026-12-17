@@ -1,3 +1,4 @@
+import { MongoClient } from 'mongodb';
 import fs from "fs";
 import path from "path";
 
@@ -17,6 +18,7 @@ export interface UserSubscription {
 }
 
 export interface User {
+  demoCheckout?: boolean;
   id: string;
   name: string;
   email: string;
@@ -47,71 +49,109 @@ const defaultDb: DatabaseSchema = {
   },
 };
 
-function readDb(): DatabaseSchema {
-  try {
-    if (!fs.existsSync(DB_FILE)) {
-      fs.writeFileSync(DB_FILE, JSON.stringify(defaultDb, null, 2), "utf-8");
-      return defaultDb;
+type StoredDatabase = {_id: string; version: number; data: DatabaseSchema};
+const revisions = new WeakMap<DatabaseSchema, number>();
+let mongo: Promise<MongoClient> | undefined;
+
+async function records() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error('MONGODB_URI is required.');
+  mongo ??= new MongoClient(uri).connect().catch(error => { mongo = undefined; throw error; });
+  return (await mongo).db().collection<StoredDatabase>('application_state');
+}
+
+function cleanData(data: DatabaseSchema): DatabaseSchema {
+  const cleaned = JSON.parse(JSON.stringify(data, (key, value) =>
+    /^(cardDetails|cardInfo|cardCredentials|cardNumber|cardholder|cardholderName|nameOnCard|cardExpiry|cardCvc|cvv|cvc)$/i.test(key) ? undefined : value,
+  )) as DatabaseSchema;
+  const fields = cleaned.settings as unknown as Record<string, unknown>;
+  if (fields) {
+    for (const key of Object.keys(fields)) {
+      if (key.toLowerCase().endsWith('email')) fields[key] = "foodsupplylog@info.com";
+      if (key.toLowerCase().includes('phone')) fields[key] = '12345678';
+      if (key === 'companyName') fields[key] = "foodsupplylog.com";
     }
-    const content = fs.readFileSync(DB_FILE, "utf-8");
-    return JSON.parse(content);
-  } catch (error) {
-    console.error("Error reading database:", error);
-    return defaultDb;
   }
+  return cleaned;
 }
 
-function writeDb(data: DatabaseSchema) {
+async function firstState(): Promise<DatabaseSchema> {
+  const defaults: DatabaseSchema = defaultDb;
   try {
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), "utf-8");
+    const source = await fs.promises.readFile(DB_FILE, 'utf8');
+    const restored = JSON.parse(source) as Partial<DatabaseSchema>;
+    return cleanData({...defaults, ...restored});
   } catch (error) {
-    console.error("Error writing database:", error);
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return cleanData(defaults);
   }
 }
 
+export async function readDb(): Promise<DatabaseSchema> {
+  const collection = await records();
+  let current = await collection.findOne({_id: 'site'});
+  if (!current) {
+    const data = await firstState();
+    await collection.updateOne({_id: 'site'}, {$setOnInsert: {version: 0, data}}, {upsert: true});
+    current = await collection.findOne({_id: 'site'});
+  }
+  if (!current) throw new Error('Database initialization failed.');
+  const data = cleanData(current.data);
+  revisions.set(data, current.version);
+  return data;
+}
+
+export async function writeDb(data: DatabaseSchema): Promise<void> {
+  const version = revisions.get(data);
+  if (version === undefined) throw new Error('A fresh database snapshot is required.');
+  const saved = await (await records()).updateOne({_id: 'site', version}, {$set: {data: cleanData(data)}, $inc: {version: 1}});
+  if (!saved.matchedCount) throw new Error('The account data changed. Retry the request.');
+  revisions.set(data, version + 1);
+}
 export const db = {
-  getUsers(): User[] {
-    return readDb().users;
+  async getUsers(): Promise<User[]> {
+    return (await readDb()).users;
   },
 
-  getUserByEmail(email: string): User | undefined {
-    return readDb().users.find((u) => u.email.toLowerCase() === email.toLowerCase());
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return (await readDb()).users.find((u) => u.email.toLowerCase() === email.toLowerCase());
   },
 
-  saveUser(user: User): User {
-    const data = readDb();
+  async saveUser(user: User): Promise<User> {
+    const data = (await readDb());
     const existingIndex = data.users.findIndex(
       (u) => u.email.toLowerCase() === user.email.toLowerCase()
     );
 
     if (existingIndex >= 0) {
+      if (data.users[existingIndex].id !== user.id) throw new Error("This email already exists.");
       data.users[existingIndex] = user;
     } else {
       data.users.push(user);
     }
 
-    writeDb(data);
+    (await writeDb(data));
     return user;
   },
 
-  deleteUserByEmail(email: string): boolean {
-    const data = readDb();
+  async deleteUserByEmail(email: string): Promise<boolean> {
+    const data = (await readDb());
     const initialLength = data.users.length;
     data.users = data.users.filter(
       (u) => u.email.toLowerCase() !== email.toLowerCase()
     );
-    writeDb(data);
+    (await writeDb(data));
     return data.users.length < initialLength;
   },
 
-  getSettings(): Settings {
-    return readDb().settings;
+  async getSettings(): Promise<Settings> {
+    return (await readDb()).settings;
   },
 
-  saveSettings(settings: Settings): Settings {
-    const data = readDb();
+  async saveSettings(settings: Settings): Promise<Settings> {
+    const data = (await readDb());
     data.settings = settings;
-    writeDb(data);
+    (await writeDb(data));
     return settings;
   },
 };

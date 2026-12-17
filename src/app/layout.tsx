@@ -16,7 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Food Supply Log | Global Wholesale & Supply Chain Solutions",
+  icons: {"icon":"/foodsupplylog.png"},
+
+  title: "foodsupplylog",
   description: "High-quality global food commodities supply. We manage sourcing, certification, and cold chain logistics directly from premium origins to your destination.",
 };
 
