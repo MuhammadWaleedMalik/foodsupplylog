@@ -68,7 +68,7 @@ const VaccanciesPage = () => {
                     <div className="col-sm-8 mx-auto">
                       <p className="mb-2">If you are passionate about frozen and fresh meat and poultry as well as about fish and seafood.</p>
                       <p className="mb-2">Should you have proven track of records in the sector? Your customers and/or suppliers are actively trading?</p>
-                      <p className="mb-2">Email CV to <a href="mailto:foodsupplylog@info.com" className="text-amber-500 hover:underline">foodsupplylog@info.com</a></p>
+                      <p className="mb-2">Email CV to <a href="mailto:contact@foodsupplylog.invalid" className="text-amber-500 hover:underline">contact@foodsupplylog.invalid</a></p>
                     </div>
                   </div>
 

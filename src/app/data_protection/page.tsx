@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { FaLock, FaUserShield, FaClipboardList } from "react-icons/fa";
 
 export default function DataProtection() {
-  const [email, setEmail] = useState("foodsupplylog@info.com");
+  const [email, setEmail] = useState("contact@foodsupplylog.invalid");
 
   useEffect(() => {
     fetch("/api/settings")

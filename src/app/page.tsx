@@ -384,7 +384,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3">
                   <FaEnvelope className="text-gold-500" />
-                  <a href="mailto:foodsupplylog@info.com" className="hover:text-gold-500">foodsupplylog@info.com</a>
+                  <a href="mailto:contact@foodsupplylog.invalid" className="hover:text-gold-500">contact@foodsupplylog.invalid</a>
                 </div>
               </div>
             </div>

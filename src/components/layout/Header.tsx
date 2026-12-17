@@ -41,7 +41,7 @@ export default function Header() {
   const [basketCount, setBasketCount] = useState(0);
 
   const [contactInfo, setContactInfo] = useState({
-    email: "foodsupplylog@info.com",
+    email: "contact@foodsupplylog.invalid",
     phone: "+44 7448 651300"
   });
 

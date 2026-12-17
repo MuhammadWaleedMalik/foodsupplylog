@@ -7,7 +7,7 @@ import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaTelegram, FaWhatsapp } from "
 export default function GetInTouch() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactInfo, setContactInfo] = useState({
-    email: "foodsupplylog@info.com",
+    email: "contact@foodsupplylog.invalid",
     phone: "+44 7448 651300"
   });
 
