@@ -56,7 +56,7 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full h-11 bg-[#fcfbf9] border border-[#e7e5e4] focus:border-[#947854] outline-none rounded-xl pl-10 pr-4 text-[13px] font-medium transition-colors"
-                  placeholder="purchaser@company.co.uk"
+                  placeholder="Email address"
                 />
                 <FaUserAlt className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-[12px]" />
               </div>

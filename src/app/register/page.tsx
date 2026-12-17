@@ -121,7 +121,7 @@ export default function Register() {
                   value={formData.email}
                   onChange={handleChange}
                   className="w-full h-11 bg-[#fcfbf9] border border-[#e7e5e4] focus:border-[#947854] outline-none rounded-xl px-4 text-[13px] font-medium transition-colors"
-                  placeholder="purchaser@company.co.uk"
+                  placeholder="Email address"
                 />
               </div>
 
